@@ -1,4 +1,4 @@
-# Pocket Agent project website
+# EZJobs project website
 
 This standalone static site presents the UCLA CS 188 final project. It requires no API keys, dependencies, or build step. Open `index.html` directly to preview it. The [application itself](https://github.com/ucla-cs188-fall26/automating-job-applications) lives in the class repository.
 
