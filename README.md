@@ -24,6 +24,6 @@ For multiple photos, duplicate the `<figure class="artifact">` within its grid a
 
 ## Publish changes
 
-Push edits to `main` in the [website repository](https://github.com/linnkhant07/pocket-agent-site). GitHub Pages serves the root of that branch at [the project site](https://linnkhant07.github.io/pocket-agent-site/).
+Push edits to `main` in the [website repository](https://github.com/linnkhant07/ezjobs). GitHub Pages serves the root of that branch at [the project site](https://linnkhant07.github.io/ezjobs/).
 
 The embedded Greenhouse demo starts at 1:47 and ends at 3:43 of the original scenario recording. The nearby YouTube link opens the full recording with both scenarios.
