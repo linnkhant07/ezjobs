@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Sans:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -65,26 +65,39 @@
 
     <section id="design" class="design section" aria-labelledby="design-title">
       <div class="wrap">
-        <div class="section-heading"><p class="section-label">Design process</p><h2 id="design-title">Sketches and storyboards</h2></div>
-        <div class="artifact-grid sketches">
-          <figure id="sketches-slot" class="artifact">
-            <div class="asset-preview"><p>Sketch photos pending</p></div>
-            <figcaption>Early sketches</figcaption>
+        <div class="section-heading"><p class="section-label">Design process</p><h2 id="design-title">Before and with EZJobs</h2><p>Two seven-panel storyboards show the same internship application, from finding the posting to submitting the form.</p></div>
+        <div class="artifact-grid storyboards" id="storyboards">
+          <figure class="artifact">
+            <a class="evidence-link" href="assets/evidence/storyboard-before.webp" aria-label="Open the full-size Before EZJobs storyboard"><img src="assets/evidence/storyboard-before.webp" alt="Seven hand-drawn scenes. An applicant finds an internship, uploads a resume, re-enters details, faces more questions and another required page, finishes by hand, and submits." width="2000" height="1500" loading="lazy"></a>
+            <figcaption>Before EZJobs<span>The applicant retypes details and works through each new page by hand.</span></figcaption>
           </figure>
-          <figure id="storyboard-slot" class="artifact">
-            <div class="asset-preview"><p>Storyboard photos pending</p></div>
-            <figcaption>Application storyboard</figcaption>
+          <figure class="artifact">
+            <a class="evidence-link" href="assets/evidence/storyboard-with-ezjobs.webp" aria-label="Open the full-size With EZJobs storyboard"><img src="assets/evidence/storyboard-with-ezjobs.webp" alt="Seven hand-drawn scenes. An applicant finds an internship and pastes the link. EZJobs fills known details and advances, pauses for a required answer, then resumes so the applicant can review and submit." width="2000" height="1500" loading="lazy"></a>
+            <figcaption>With EZJobs<span>The app fills known details and resumes after the applicant answers a missing question. The applicant reviews and submits.</span></figcaption>
           </figure>
         </div>
 
         <div class="subsection" id="prototypes">
-          <div class="section-heading"><h2>Parallel prototypes</h2><p>Prototype captures, comparison notes, and participant feedback are in progress.</p></div>
+          <div class="section-heading"><p class="section-label">Parallel prototypes</p><h2>Who decides when to resume?</h2><p>We showed two people three versions of the same interrupted application. We changed where the applicant answered and what signaled the tool to continue. All three kept the browser open, preserved filled answers, and left submission to the applicant.</p></div>
           <div class="artifact-grid prototypes">
-            <figure id="prototype-a-slot" class="artifact"><div class="asset-preview"><p>Screenshot pending</p></div><figcaption>Prototype A</figcaption></figure>
-            <figure id="prototype-b-slot" class="artifact"><div class="asset-preview"><p>Screenshot pending</p></div><figcaption>Prototype B</figcaption></figure>
-            <figure id="prototype-c-slot" class="artifact"><div class="asset-preview"><p>Screenshot pending</p></div><figcaption>Prototype C</figcaption></figure>
+            <article class="prototype">
+              <a class="evidence-link" href="assets/evidence/prototype-terminal.webp" aria-label="Open the terminal prototype screenshot"><img src="assets/evidence/prototype-terminal.webp" alt="The terminal prints application questions and accepts typed answers." width="664" height="252" loading="lazy"></a>
+              <h3>Terminal</h3><p>Fix the problem in the browser and press Enter in the terminal. The profile stays in a local YAML file, which the applicant must edit.</p>
+            </article>
+            <article class="prototype">
+              <a class="evidence-link" href="assets/evidence/prototype-continue.webp" aria-label="Open the click-to-continue prototype screenshot"><img src="assets/evidence/prototype-continue.webp" alt="The app asks the applicant to finish the browser step and click Continue on this page." width="898" height="330" loading="lazy"></a>
+              <h3>Click to continue</h3><p>Fix the problem in the browser and return to the app to click Continue. That click makes the handoff explicit.</p>
+            </article>
+            <article class="prototype selected">
+              <a class="evidence-link" href="assets/evidence/prototype-auto-pickup.webp" aria-label="Open the auto-pickup prototype screenshot"><img src="assets/evidence/prototype-auto-pickup.webp" alt="The app is watching a blocked page and offers Continue on this page and Stop watching." width="946" height="858" loading="lazy"></a>
+              <h3>Auto-pickup <span class="choice">Chosen</span></h3><p>Fix the problem in the browser. EZJobs watches for a change and resumes, with Continue and Stop watching available.</p>
+            </article>
           </div>
-          <aside class="pending" id="prototype-decision-slot"><h3>Chosen prototype</h3><p>Team decision and rationale pending.</p></aside>
+          <aside class="decision" id="prototype-decision">
+            <h3>Why we chose auto-pickup</h3>
+            <p>Comparing the versions showed us that switching windows to hand control back was part of the friction. We also saw the difference between approving every restart and keeping control of final submission. Auto-pickup removes the extra restart while keeping the applicant in charge of Submit. The app waits for signs that the fix is complete, such as navigation or several seconds without typing after an error clears.</p>
+            <a class="text-link" href="assets/evidence/prototype-auto-review.webp">See the prototype reach Review</a>
+          </aside>
         </div>
 
         <div class="subsection" id="goals">
@@ -102,24 +115,38 @@
         <div class="section-heading"><p class="section-label">Core scenarios</p><h2 id="demo-title">From job link to final review</h2>
           <dl><dt>Greenhouse</dt><dd>Fill a single-page application, upload the resume, and resolve remaining questions.</dd>
           <dt>Workday</dt><dd>Sign in or create an account, move through multiple steps, and resume after a manual blocker.</dd></dl>
-          <a class="text-link" href="https://youtu.be/gArMA6p0zVo">Watch both scenarios on YouTube (7:27)</a>
+          <a class="text-link" href="https://youtu.be/vk6XbIkr-JM">Watch both scenarios on YouTube (6:15)</a>
         </div>
-        <figure class="demo-player scroll-reveal"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gArMA6p0zVo?start=107&amp;end=223" title="EZJobs Greenhouse demo, 1 minute 56 seconds" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Greenhouse demo · 1:56 excerpt from the original recording</figcaption></figure>
+        <figure class="demo-player scroll-reveal"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vk6XbIkr-JM?start=105&amp;end=224" title="EZJobs Greenhouse demo, 1 minute 59 seconds" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Greenhouse demo, 1:59 excerpt from the final recording</figcaption></figure>
       </div>
     </section>
 
     <section id="testing" class="wrap section" aria-labelledby="testing-title">
       <div class="section-heading"><p class="section-label">Usability testing</p><h2 id="testing-title">What changed after testing</h2>
-        <p>The first cognitive walkthrough led to three documented onboarding fixes.</p>
+        <p>Two cognitive walkthroughs revealed friction in setup and uncertainty about when to step in during a fill.</p>
       </div>
-      <div class="findings">
-        <article><h3>Resume upload feedback</h3><p>We added a visible “Reading…” state and disabled Save until parsing finishes.</p></article>
-        <article><h3>Required versus optional details</h3><p>We labeled each field and marked information extracted from the resume so applicants can check its source.</p></article>
-        <article><h3>Workday needed an address</h3><p>We collected street address and postal code during setup so Workday’s address step has the necessary information.</p></article>
+      <div class="walkthroughs">
+        <article>
+          <h3>Walkthrough 1</h3>
+          <ul>
+            <li>The resume upload looked frozen while the app read the PDF.</li>
+            <li>Inconsistent labels made it hard to tell which profile fields were required and which came from the resume.</li>
+            <li>Workday required a street address and postal code that the profile had never asked for.</li>
+            <li>After pressing Skip, the participant thought the entire page might have been skipped.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Walkthrough 2</h3>
+          <ul>
+            <li>The participant needed help setting up an AI key and deciding which profile fields to fill.</li>
+            <li>They were unsure who would create the Workday password or handle email verification.</li>
+            <li>Their field of study was missing from Workday’s list, so they had to choose a value themselves.</li>
+            <li>After fixing rejected fields by hand, they were unsure whether to wait or take another action.</li>
+          </ul>
+        </article>
       </div>
-      <p class="note"><a href="https://github.com/ucla-cs188-fall26/automating-job-applications/commit/da63ad47a251e57327ed7cba601eeabc2b445000">See the first walkthrough changes in Git</a>.</p>
-      <aside class="pending" id="walkthrough-two-slot"><h3>Second walkthrough</h3><p>Findings pending.</p></aside>
-      <aside class="next"><div><p class="section-label">Next iteration</p><h3>Make recovery easier to understand</h3></div><p>We would show the exact field or step holding up a fill and test whether applicants can resume without coaching. We would also test whether answer-source labels make final review easier.</p></aside>
+      <aside class="decision"><h3>What we changed</h3><p>We added a resume-reading indicator, consistent Required and Optional labels, and address fields. Built-in Gemini removes the initial key setup. A single status line shows what EZJobs is doing and when it’s watching for a fix.</p><a class="text-link" href="https://github.com/ucla-cs188-fall26/automating-job-applications/commit/011b8c07189b5a5d00957e4ef04337b82f274cf0">View the final system commit</a></aside>
+      <aside class="next"><div><p class="section-label">Next iteration</p><h3>Make recovery easier to understand</h3></div><p>We would clarify that Skip leaves one question blank, explain who handles Workday email verification, and show the exact field holding up a fill. We would also test a final checklist that flags application questions the app may have missed.</p></aside>
     </section>
   </main>
 
